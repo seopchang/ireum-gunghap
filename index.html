@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>초호화 눈부신 사진 이름 궁합 테스트</title>
+  <meta name="description" content="눈부시게 화려한 Kitsch 테마의 이름·사진 궁합 테스트. 결과를 이미지로 저장해 자랑하세요!" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Input Screen -->
+    <section id="input-screen" class="screen active">
+      <h1 class="glow-text">✨ 이름·사진 궁합 테스트 ✨</h1>
+      <div class="users-wrapper">
+        <div class="user input-area" id="user1">
+          <h2 class="neon">👰 신랑</h2>
+          <input type="text" placeholder="이름 입력" class="name-input" id="name1" />
+          <label class="photo-upload">
+            📸 사진 선택
+            <input type="file" accept="image/*" class="photo-input" id="photo1" />
+          </label>
+          <div class="photo-preview" id="preview1"></div>
+        </div>
+        <div class="user input-area" id="user2">
+          <h2 class="neon">🤵 신부</h2>
+          <input type="text" placeholder="이름 입력" class="name-input" id="name2" />
+          <label class="photo-upload">
+            📸 사진 선택
+            <input type="file" accept="image/*" class="photo-input" id="photo2" />
+          </label>
+          <div class="photo-preview" id="preview2"></div>
+        </div>
+      </div>
+      <button id="check-btn" class="glitter-btn">💕 운명의 궁합 확인하기 💕</button>
+    </section>
+
+    <!-- Loading Screen -->
+    <section id="loading-screen" class="screen">
+      <div class="loading-effects">
+        <div class="heart-float"></div>
+        <div class="percentage-scroll" id="percentage-scroll"></div>
+        <h2 class="glow-text">궁합 분석 중… ✨🚀</h2>
+      </div>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="result-screen" class="screen">
+        <div class="result-content" id="result-content">
+          <div class="photo-pair">
+            <div class="photo-frame left-frame" id="result-photo1"></div>
+            <div class="photo-frame right-frame" id="result-photo2"></div>
+          </div>
+          <div class="center-info">
+            <h2 class="glow-text" id="result-perc"></h2>
+            <p class="result-quote" id="result-quote"></p>
+          </div>
+        </div>
+      <button id="download-btn" class="glitter-btn">📸 이 대박적 궁합 자랑하기 (이미지 저장)</button>
+    </section>
+  </div>
+
+  <!-- html2canvas CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="script.js"></script>
+</body>
+</html>

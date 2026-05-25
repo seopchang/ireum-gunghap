@@ -1,0 +1,223 @@
+/* ==== Global Reset & Font ==== */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #ff00ff, #00ffff, #ff9900);
+  background-size: 400% 400%;
+  animation: backgroundShift 15s ease infinite;
+  overflow-x: hidden;
+}
+@keyframes backgroundShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ==== Neon Glow Text ==== */
+.glow-text {
+  font-size: 2.5rem;
+  color: #fff;
+  text-align: center;
+  animation: neonGlow 2s ease-in-out infinite alternate;
+}
+@keyframes neonGlow {
+  from { text-shadow: 0 0 10px #fff, 0 0 20px #ff00ff, 0 0 30px #ff00ff, 0 0 40px #ff00ff; }
+  to   { text-shadow: 0 0 20px #fff, 0 0 30px #00ffff, 0 0 40px #00ffff, 0 0 50px #00ffff; }
+}
+
+/* ==== Layout ==== */
+#app { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 2rem; }
+.screen { display: none; flex-direction: column; align-items: center; width: 100%; max-width: 960px; padding: 2rem 1rem; box-sizing: border-box; flex: 1; overflow-y: auto; }
+
+.users-wrapper { margin: 2rem 0; }
+
+.photo-pair { margin: 2rem 0; }
+.screen.active { display: flex; }
+
+.users-wrapper { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; }
+.user {
+  background: rgba(0,0,0,0.4);
+  padding: 1rem;
+  border-radius: 1rem;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 20px rgba(255,255,255,0.3);
+  flex: 1 1 300px;
+  max-width: 400px;
+}
+.user h2 { font-size: 1.5rem; text-align: center; margin-bottom: .5rem; }
+.name-input {
+  width: 100%;
+  padding: .5rem;
+  margin-bottom: .5rem;
+  border: 2px solid #ff00ff;
+  border-radius: .5rem;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+}
+.name-input::placeholder { color: #ddd; }
+.photo-upload {
+  display: inline-block;
+  padding: .5rem 1rem;
+  background: linear-gradient(45deg, #ff00ff, #00ffff);
+  color: #000;
+  border-radius: .5rem;
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: .5rem;
+}
+.photo-upload input { display: none; }
+.photo-preview {
+  width: 200px; height: 200px; margin-top: .5rem;
+  background: #222;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid #ff00ff;
+  position: relative;
+}
+.photo-preview img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+/* ==== Glitter Button ==== */
+.glitter-btn {
+  margin-top: 2rem;
+  padding: .8rem 2rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(45deg, #ff00ff, #00ffff, #ff9900);
+  background-size: 200% 200%;
+  border: none;
+  border-radius: 1rem;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,255,255,0.6);
+  animation: btnGlow 3s linear infinite;
+}
+@keyframes btnGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ==== Loading Screen ==== */
+.loading-effects {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.heart-float {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="80" fill="%23ff00ff">♥</text></svg>');
+  background-repeat: repeat;
+  animation: heartFloat 2s linear infinite;
+  opacity: .2;
+}
+@keyframes heartFloat {
+  from { transform: translateY(0) rotate(0deg); }
+  to   { transform: translateY(-20px) rotate(360deg); }
+}
+.percentage-scroll {
+  font-size: 2rem;
+  color: #fff;
+  overflow: hidden;
+  height: 2.5rem;
+}
+/* The scroll content will be added via JS */
+
+/* ==== Result Screen ==== */
+.result-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  background: rgba(0,0,0,0.5);
+  border-radius: 2rem;
+  padding: 2rem 1.5rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 60px rgba(255,0,255,0.4), 0 0 60px rgba(0,255,255,0.2);
+  border: 2px solid rgba(255,255,255,0.2);
+  max-width: 560px;
+  width: 100%;
+}
+
+/* 사진 두 장 가로 배열 */
+.photo-pair {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.photo-frame {
+  width: 200px; height: 200px;
+  border: 6px solid gold;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(255,215,0,0.8), 0 0 60px rgba(255,0,255,0.4);
+  position: relative;
+  background: #111;
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+.photo-frame:hover { transform: scale(1.05); }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 하트 구분자 */
+.photo-pair::after {
+  content: '❤️';
+  font-size: 2.5rem;
+  display: block;
+  order: 1;
+  margin: 0 -0.8rem;
+  z-index: 1;
+  filter: drop-shadow(0 0 8px #ff00ff);
+  animation: heartBeat 1.2s ease-in-out infinite;
+}
+.left-frame { order: 0; }
+.right-frame { order: 2; }
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+.center-info { text-align: center; max-width: 480px; width: 100%; }
+.result-quote {
+  font-size: 1.2rem;
+  color: #fff;
+  margin-top: 1rem;
+  line-height: 1.6;
+  background: linear-gradient(90deg, #ff00ff, #00ffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 1rem;
+  backdrop-filter: blur(4px);
+}
+
+/* ==== Responsive ==== */
+@media (max-width: 600px) {
+  .users-wrapper { flex-wrap: wrap; justify-content: center; }
+  .user { max-width: 300px; }
+  .photo-preview { width: 150px; height: 150px; }
+  .photo-frame { width: 130px; height: 130px; }
+  .result-quote { font-size: 1rem; }
+}
+
+/* ==== Safe Area ==== */
+html { height: 100dvh; }
+body { min-height: 100%; }
